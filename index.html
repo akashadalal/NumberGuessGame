@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101522">
+    <meta name="description" content="A quick, colorful number guessing game. Pick a difficulty and find the secret number.">
+    <title>Lucky Number — Number Guessing Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Lucky Number home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>lucky<span class="brand-light">number</span></span>
+        </a>
+        <div class="topbar-actions">
+          <div class="theme-switch" role="group" aria-label="Color theme">
+            <button class="theme-button" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+            <button class="theme-button active" type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
+          </div>
+          <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Turn sound off">
+            <span class="sound-icon" aria-hidden="true">♫</span>
+            <span class="sound-label">Sound on</span>
+          </button>
+          <span class="topbar-note"><span class="status-dot" aria-hidden="true"></span> A little game of chance</span>
+        </div>
+      </header>
+
+      <section class="game-card" aria-labelledby="game-title">
+        <div class="game-content">
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE GUESSING GAME <span class="eyebrow-line"></span></div>
+          <h1 id="game-title">Find the <span>lucky</span> number.</h1>
+          <p class="intro">A secret number is hiding. Trust your instincts, follow the clues, and see if luck is on your side.</p>
+
+          <div class="difficulty-section">
+            <div class="section-label">CHOOSE YOUR DIFFICULTY</div>
+            <div class="difficulty-options" role="group" aria-label="Difficulty">
+              <button class="difficulty-option" type="button" data-difficulty="easy" aria-pressed="false">
+                <span class="difficulty-icon easy-icon" aria-hidden="true">☀</span>
+                <span class="difficulty-copy"><strong>Easy</strong><small>1–50</small></span>
+              </button>
+              <button class="difficulty-option selected" type="button" data-difficulty="medium" aria-pressed="true">
+                <span class="difficulty-icon medium-icon" aria-hidden="true">✳</span>
+                <span class="difficulty-copy"><strong>Medium</strong><small>1–100</small></span>
+              </button>
+              <button class="difficulty-option" type="button" data-difficulty="hard" aria-pressed="false">
+                <span class="difficulty-icon hard-icon" aria-hidden="true">⚡</span>
+                <span class="difficulty-copy"><strong>Hard</strong><small>1–500</small></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="range-note">I’m thinking of a number between <strong id="range-label">1 and 100</strong></div>
+
+          <form id="guess-form" novalidate>
+            <label class="input-label" for="guess-input">WHAT’S YOUR GUESS?</label>
+            <div class="guess-row">
+              <input id="guess-input" name="guess" type="number" inputmode="numeric" min="1" max="100" placeholder="e.g. 42" autocomplete="off" aria-describedby="feedback range-label" disabled>
+              <button class="guess-button" type="submit">
+                <span>Make a guess</span><span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="feedback" id="feedback" role="status" aria-live="polite">
+            <span class="feedback-icon" aria-hidden="true">✦</span>
+            <span id="feedback-text">Your first instinct is usually the best one.</span>
+          </div>
+
+          <div class="game-stats" aria-label="Game statistics">
+            <div class="stat score-stat">
+              <span class="stat-icon score-icon" aria-hidden="true">✦</span>
+              <span class="stat-copy"><strong id="current-score">100</strong><small>POINTS</small></span>
+            </div>
+            <span class="stat-divider" aria-hidden="true"></span>
+            <div class="stat">
+              <span class="stat-icon timer-icon" aria-hidden="true">◷</span>
+              <span class="stat-copy"><strong id="time-remaining">01:00</strong><small>TIME LEFT</small></span>
+            </div>
+            <span class="stat-divider" aria-hidden="true"></span>
+            <div class="stat">
+              <span class="stat-icon attempts-icon" aria-hidden="true">◎</span>
+              <span class="stat-copy"><strong id="attempt-count">0</strong><small>GUESSES MADE</small></span>
+            </div>
+            <span class="stat-divider" aria-hidden="true"></span>
+            <div class="stat">
+              <span class="stat-icon best-icon" aria-hidden="true">♛</span>
+              <span class="stat-copy"><strong id="best-score">—</strong><small>PERSONAL BEST</small></span>
+            </div>
+          </div>
+
+          <button class="new-game-button" id="new-game" type="button"><span aria-hidden="true">↻</span> <span id="new-game-label">Start game</span></button>
+        </div>
+        <div class="card-decoration" aria-hidden="true">
+          <span class="spark spark-one">✳</span>
+          <span class="spark spark-two">✦</span>
+          <span class="spark spark-three">✧</span>
+          <span class="decoration-orbit orbit-one"></span>
+          <span class="decoration-orbit orbit-two"></span>
+          <span class="decoration-ball"></span>
+          <span class="decoration-number">?</span>
+          <span class="decoration-caption">YOUR LUCKY<br>NUMBER IS OUT THERE</span>
+        </div>
+      </section>
+
+      <section class="leaderboard-card" aria-labelledby="leaderboard-title">
+        <div class="leaderboard-heading">
+          <div>
+            <div class="section-label">THE HALL OF LUCK</div>
+            <h2 id="leaderboard-title">Top scores</h2>
+          </div>
+          <span class="leaderboard-trophy" aria-hidden="true">♛</span>
+        </div>
+        <ol class="leaderboard-list" id="leaderboard-list" aria-live="polite">
+          <li class="leaderboard-empty">No scores yet. Win a game to claim the top spot!</li>
+        </ol>
+      </section>
+
+      <footer class="footer"><span>MADE FOR YOUR NEXT “ONE MORE ROUND”</span><span class="footer-star" aria-hidden="true">✳</span><span>GOOD LUCK OUT THERE</span></footer>
+    </main>
+  </body>
+</html>
